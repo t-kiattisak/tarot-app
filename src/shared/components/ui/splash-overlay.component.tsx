@@ -9,18 +9,17 @@ SplashScreen.preventAutoHideAsync();
 
 export function CustomSplashOverlay() {
   const [isReady, setIsReady] = useState(false);
-  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // ⏳ Simulating initial loading (e.g. Auth, Fonts, Storage)
+    // ⏳ Hide splash after 2 seconds
     const timer = setTimeout(() => {
       setIsReady(true);
-    }, 2500);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
 
-  if (!visible) return null;
+  if (isReady) return null;
 
   // 🌟 Pulsing & Rotating animation for the celestial logo background
   const logoPulseKeyframe = new Keyframe({
@@ -30,22 +29,14 @@ export function CustomSplashOverlay() {
   });
 
   return (
-    <Animated.View
-      exiting={FadeOut.duration(800).withCallback((finished) => {
-        "worklet";
-        if (finished) {
-          scheduleOnRN(setVisible, false);
-        }
-      })}
+    <View
       style={styles.container}
+      onLayout={() => {
+        // Hide Native OS Splash once our React Native View is mounted
+        SplashScreen.hideAsync().catch(() => {});
+      }}
     >
-      <View
-        style={styles.contentContainer}
-        onLayout={() => {
-          // Hide Native OS Splash once our React Native View is mounted
-          SplashScreen.hideAsync().catch(() => {});
-        }}
-      >
+      <View style={styles.contentContainer}>
         {/* 🌌 Celestial Circle Background Starlight Lines */}
         <View className="absolute w-[320px] h-80 rounded-full border border-tarot-gold/15 justify-center items-center">
           <View className="w-65 h-65 rounded-full border border-dashed border-tarot-gold/25" />
@@ -87,7 +78,7 @@ export function CustomSplashOverlay() {
           <View className="w-8 h-[1px] bg-tarot-gold/40" />
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 
