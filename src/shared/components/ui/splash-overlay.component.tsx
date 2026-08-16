@@ -1,9 +1,8 @@
 import { Image } from "expo-image";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import Animated, { FadeOut, Keyframe } from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
+import { Text, View } from "react-native";
+import Animated, { Keyframe } from "react-native-reanimated";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -30,13 +29,13 @@ export function CustomSplashOverlay() {
 
   return (
     <View
-      style={styles.container}
+      className="absolute inset-0 z-9999 bg-tarot-bg"
       onLayout={() => {
         // Hide Native OS Splash once our React Native View is mounted
         SplashScreen.hideAsync().catch(() => {});
       }}
     >
-      <View style={styles.contentContainer}>
+      <View className="flex-1 justify-center items-center">
         {/* 🌌 Celestial Circle Background Starlight Lines */}
         <View className="absolute w-[320px] h-80 rounded-full border border-tarot-gold/15 justify-center items-center">
           <View className="w-65 h-65 rounded-full border border-dashed border-tarot-gold/25" />
@@ -49,7 +48,7 @@ export function CustomSplashOverlay() {
         >
           <Image
             source={require("@/assets/images/splash-logo.jpg")}
-            style={styles.logoImage}
+            className="w-45 h-45 rounded-full"
             contentFit="cover"
           />
         </Animated.View>
@@ -73,29 +72,11 @@ export function CustomSplashOverlay() {
 
         {/* ✨ Bottom Subtle Starlight Decoration */}
         <View className="mt-8 flex-row items-center gap-2 opacity-60">
-          <View className="w-8 h-[1px] bg-tarot-gold/40" />
+          <View className="w-8 h-px bg-tarot-gold/40" />
           <Text className="text-tarot-gold text-xs">✦</Text>
-          <View className="w-8 h-[1px] bg-tarot-gold/40" />
+          <View className="w-8 h-px bg-tarot-gold/40" />
         </View>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "#0E1015",
-    zIndex: 9999,
-  },
-  contentContainer: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  logoImage: {
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-  },
-});
